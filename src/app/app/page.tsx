@@ -73,7 +73,7 @@ export default async function Dashboard() {
             ))}
           </ul>
         )}
-        <p><Link className="link" href="/app/inventory">All spare parts</Link></p>
+        <p><Link className="link" href="/app/inventory">All items</Link></p>
       </section>
       </div>
     </>

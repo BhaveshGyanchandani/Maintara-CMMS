@@ -15,7 +15,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     ["/app/work-orders", "Work orders", "order"],
     ["/app/assets", "Assets", "asset"],
     ["/app/maintenance", "Maintenance", "calendar"],
-    ["/app/inventory", "Spare parts", "parts"],
+    ["/app/inventory", "Inventory", "parts"],
   ];
   if (can(actor.role, "users.manage")) links.push(["/app/users", "Users", "users"]);
   return (

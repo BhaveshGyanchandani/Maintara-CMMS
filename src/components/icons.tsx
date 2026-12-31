@@ -25,8 +25,8 @@ export function Logo() {
   return (
     <span className="logo">
       <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="6" fill="var(--amber)" />
-        <path d="M7 23V9l9 9 9-9v14" fill="none" stroke="var(--ink)" strokeWidth="3.4" strokeLinejoin="round" />
+        <rect width="32" height="32" rx="6" fill="var(--brand)" />
+        <path d="M7 23V9l9 9 9-9v14" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinejoin="round" />
       </svg>
       Maintara
     </span>
