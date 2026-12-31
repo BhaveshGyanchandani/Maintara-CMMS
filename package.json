@@ -2,10 +2,13 @@
   "name": "maintara-cmms",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev -p 3217",
     "build": "next build",
-    "start": "next start -p 3217",
+    "start": "next start",
     "lint": "eslint",
     "setup:env": "node scripts/setup-env.mjs",
     "db:up": "docker compose up -d --wait",

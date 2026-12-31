@@ -9,6 +9,8 @@ export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg", schema }),
   // Invite only: accounts are created by src/lib/service/accounts.ts.
   emailAndPassword: { enabled: true, disableSignUp: true, minPasswordLength: 10 },
+  // Kept in the database so the limit holds across restarts and serverless instances.
+  rateLimit: { storage: "database" },
   databaseHooks: {
     session: {
       create: {

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: maintara
+    runtime: node
+    plan: free
+    # Dev dependencies (TypeScript, drizzle-kit) are needed to build.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        sync: false
+      - key: BETTER_AUTH_URL
+        sync: false
