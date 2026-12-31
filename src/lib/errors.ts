@@ -1,0 +1,2 @@
+/** A problem that is safe to show to the user. */
+export class AppError extends Error {}
