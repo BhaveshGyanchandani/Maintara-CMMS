@@ -42,9 +42,11 @@ export default async function Maintenance() {
 
   return (
     <>
-      <h1>Preventive maintenance</h1>
-      <p className="empty">Completing a raised work order moves the next due date forward by the interval.</p>
-      {edit && <div className="card"><ScheduleForm assets={assets} today={today} /></div>}
+      <header className="page-head">
+        <h1>Preventive maintenance</h1>
+        <p>Completing a raised work order moves the next due date forward by the interval.</p>
+      </header>
+      {edit && <details className="panel"><summary>Add a schedule</summary><ScheduleForm assets={assets} today={today} /></details>}
       <div className="table-wrap">
         <table>
           <thead><tr><th>Task</th><th>Asset</th><th>Every</th><th>Next due</th><th>Work order</th></tr></thead>
@@ -77,7 +79,7 @@ export default async function Maintenance() {
         </table>
       </div>
       {edit && list.map((s) => (
-        <details key={s.id} className="card"><summary>Edit: {s.task}</summary><ScheduleForm schedule={s} assets={assets} today={today} /></details>
+        <details key={s.id} className="panel"><summary>Edit: {s.task}</summary><ScheduleForm schedule={s} assets={assets} today={today} /></details>
       ))}
     </>
   );

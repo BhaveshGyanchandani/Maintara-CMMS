@@ -1,5 +1,6 @@
 import { eq } from "drizzle-orm";
 import Link from "next/link";
+import { StockMeter } from "@/components/stock-meter";
 import { db } from "@/db";
 import { parts, schedules } from "@/db/schema";
 import { day } from "@/lib/dates";
@@ -28,12 +29,16 @@ export default async function Dashboard() {
 
   return (
     <>
-      <h1>Dashboard</h1>
-      <div className="grid">
+      <header className="page-head">
+        <h1>Dashboard</h1>
+        <p>{organisation.name}, {today}</p>
+      </header>
+      <div className="stats">
         {stats.map(([label, value, href]) => (
-          <Link key={label} href={href} className="card stat"><strong>{value}</strong>{label}</Link>
+          <Link key={label} href={href} className={value && /Overdue|down|reorder/.test(label) ? "stat alert" : "stat"}><strong>{value}</strong>{label}</Link>
         ))}
       </div>
+      <div className="split">
       <section>
         <h2>Next up</h2>
         {open.length === 0 ? <p className="empty">No open work orders.</p> : (
@@ -55,6 +60,22 @@ export default async function Dashboard() {
           </div>
         )}
       </section>
+      <section className="card">
+        <h2>Stock watch</h2>
+        {stock.length === 0 ? <p className="empty">No spare parts yet.</p> : (
+          <ul className="stock-list">
+            {[...stock].sort((a, b) => a.stock - a.reorderAt - (b.stock - b.reorderAt)).slice(0, 5).map((p) => (
+              <li key={p.id} className={p.stock <= p.reorderAt ? "low" : ""}>
+                <span>{p.name}{p.stock <= p.reorderAt && <> <span className="badge danger">Reorder</span></>}</span>
+                <span className="mono">{p.stock}</span>
+                <StockMeter stock={p.stock} reorderAt={p.reorderAt} />
+              </li>
+            ))}
+          </ul>
+        )}
+        <p><Link className="link" href="/app/inventory">All spare parts</Link></p>
+      </section>
+      </div>
     </>
   );
 }

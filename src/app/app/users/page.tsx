@@ -14,7 +14,10 @@ export default async function Users() {
 
   return (
     <>
-      <h1>Users</h1>
+      <header className="page-head">
+        <h1>Users</h1>
+        <p>Invite people and set what they can do.</p>
+      </header>
       <ActionForm action={invite} className="card form" reset>
         <label>Email<input name="email" type="email" required /></label>
         <label>Role<select name="role" defaultValue="technician">{roleOptions}</select></label>

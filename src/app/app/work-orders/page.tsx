@@ -20,9 +20,14 @@ export default async function WorkOrders({ searchParams }: PageProps<"/app/work-
 
   return (
     <>
-      <h1>Work orders</h1>
+      <header className="page-head">
+        <h1>Work orders</h1>
+        <p>Raise, assign and follow every job.</p>
+      </header>
       {can(actor.role, "workOrder.create") && (
-        <ActionForm action={createWorkOrder} className="card form" reset>
+        <details className="panel">
+        <summary>New work order</summary>
+        <ActionForm action={createWorkOrder} className="form" reset>
           <label>Task<input name="title" required maxLength={120} /></label>
           <label>Asset
             <select name="assetId">{assets.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select>
@@ -43,6 +48,7 @@ export default async function WorkOrders({ searchParams }: PageProps<"/app/work-
           )}
           <button type="submit">Create work order</button>
         </ActionForm>
+        </details>
       )}
       <nav className="tabs" aria-label="Filter">
         {Object.entries(filters).map(([key, label]) => (
@@ -61,7 +67,7 @@ export default async function WorkOrders({ searchParams }: PageProps<"/app/work-
                 <td><span className={`badge ${order.priority === "high" ? "danger" : order.priority === "medium" ? "warn" : ""}`}>{order.priority}</span></td>
                 <td>{assignee ?? "—"}</td>
                 <td>{order.due} {order.status !== "done" && order.due < today && <span className="badge danger">Overdue</span>}</td>
-                <td>{statusLabels[order.status]}</td>
+                <td><span className={`badge ${order.status === "done" ? "ok" : order.status === "in_progress" ? "warn" : ""}`}>{statusLabels[order.status]}</span></td>
               </tr>
             ))}
             {shown.length === 0 && <tr><td colSpan={7} className="empty">No work orders here.</td></tr>}

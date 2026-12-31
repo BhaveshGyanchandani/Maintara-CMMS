@@ -31,15 +31,18 @@ export default async function Assets() {
 
   return (
     <>
-      <h1>Assets</h1>
-      {edit && <div className="card"><AssetForm /></div>}
+      <header className="page-head">
+        <h1>Assets</h1>
+        <p>The machines and equipment you maintain.</p>
+      </header>
+      {edit && <details className="panel"><summary>Add an asset</summary><AssetForm /></details>}
       <div className="table-wrap">
         <table>
           <thead><tr><th>Code</th><th>Name</th><th>Location</th><th>Criticality</th><th>Open orders</th><th>Status</th>{flip && <th>Action</th>}</tr></thead>
           <tbody>
             {assets.map((a) => (
               <tr key={a.id}>
-                <td>{a.code}</td>
+                <td className="mono">{a.code}</td>
                 <td>{a.name}</td>
                 <td>{a.location}</td>
                 <td>{a.criticality}</td>
@@ -60,7 +63,7 @@ export default async function Assets() {
         </table>
       </div>
       {edit && assets.map((a) => (
-        <details key={a.id} className="card"><summary>Edit {a.code}: {a.name}</summary><AssetForm asset={a} /></details>
+        <details key={a.id} className="panel"><summary>Edit {a.code}: {a.name}</summary><AssetForm asset={a} /></details>
       ))}
     </>
   );

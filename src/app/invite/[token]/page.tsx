@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/action-form";
+import { AuthShell } from "@/components/auth-shell";
 import { findInvite } from "@/lib/service/accounts";
 import { accept } from "./actions";
 
@@ -10,14 +11,14 @@ export default async function Invite({ params }: PageProps<"/invite/[token]">) {
   const found = await findInvite(token);
   if (!found) {
     return (
-      <main className="auth">
+      <AuthShell>
         <h1>Link not valid</h1>
         <p>It has expired or has already been used. Ask your administrator for a new one.</p>
-      </main>
+      </AuthShell>
     );
   }
   return (
-    <main className="auth">
+    <AuthShell>
       <h1>{found.kind === "invite" ? "Create your account" : "Set a new password"}</h1>
       <p className="empty">{found.email}</p>
       <ActionForm action={accept} className="card stack">
@@ -28,6 +29,6 @@ export default async function Invite({ params }: PageProps<"/invite/[token]">) {
         </label>
         <button type="submit">Save and sign in</button>
       </ActionForm>
-    </main>
+    </AuthShell>
   );
 }

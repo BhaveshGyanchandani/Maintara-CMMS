@@ -1,5 +1,6 @@
 import { asc, eq } from "drizzle-orm";
 import { ActionForm } from "@/components/action-form";
+import { StockMeter } from "@/components/stock-meter";
 import { db } from "@/db";
 import { parts } from "@/db/schema";
 import { can } from "@/lib/permissions";
@@ -14,24 +15,35 @@ export default async function Inventory() {
 
   return (
     <>
-      <h1>Spare parts</h1>
+      <header className="page-head">
+        <h1>Spare parts</h1>
+        <p>A part is flagged when stock is at or below its reorder level, the mark on each bar.</p>
+      </header>
+      <div className="stats">
+        <div className="stat"><strong>{list.length}</strong>Parts tracked</div>
+        <div className="stat"><strong>{list.reduce((sum, p) => sum + p.stock, 0)}</strong>Units on the shelf</div>
+        <div className={list.some((p) => p.stock <= p.reorderAt) ? "stat alert" : "stat"}><strong>{list.filter((p) => p.stock <= p.reorderAt).length}</strong>To reorder</div>
+      </div>
       {manage && (
-        <ActionForm action={addPart} className="card form" reset>
+        <details className="panel">
+        <summary>Add a part</summary>
+        <ActionForm action={addPart} className="form" reset>
           <label>Name<input name="name" required /></label>
           <label>In stock<input name="stock" type="number" min={0} defaultValue={0} required /></label>
           <label>Reorder at<input name="reorderAt" type="number" min={0} defaultValue={0} required /></label>
           <button type="submit">Add part</button>
         </ActionForm>
+        </details>
       )}
       <div className="table-wrap">
         <table>
           <thead><tr><th>Name</th><th>In stock</th><th>Reorder at</th><th>State</th>{use && <th>Quantity</th>}</tr></thead>
           <tbody>
             {list.map((p) => (
-              <tr key={p.id}>
+              <tr key={p.id} className={p.stock <= p.reorderAt ? "low" : ""}>
                 <td>{p.name}</td>
-                <td>{p.stock}</td>
-                <td>{p.reorderAt}</td>
+                <td><div className="stock-cell"><span className="mono">{p.stock}</span><StockMeter stock={p.stock} reorderAt={p.reorderAt} /></div></td>
+                <td className="mono">{p.reorderAt}</td>
                 <td><span className={`badge ${p.stock <= p.reorderAt ? "danger" : "ok"}`}>{p.stock <= p.reorderAt ? "Reorder" : "OK"}</span></td>
                 {use && (
                   <td>
