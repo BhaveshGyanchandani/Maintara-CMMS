@@ -34,6 +34,17 @@ npm run dev          # http://localhost:3217
 
 `npm test` runs against a separate `maintara_test` database, which it wipes.
 
+## Google sign-in (optional)
+
+People with an account can also sign in with Google, using the same email address.
+Google never creates accounts: an invitation is still needed first.
+
+1. In Google Cloud Console, create an OAuth client of type **Web application**.
+2. Add these authorised redirect URIs:
+   - `http://localhost:3217/api/auth/callback/google`
+   - `https://<your-domain>/api/auth/callback/google`
+3. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env` and on the host, then restart or redeploy.
+
 ## Roles
 
 See `src/lib/permissions.ts`. The server checks them in `src/lib/service/`.

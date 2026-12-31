@@ -187,3 +187,7 @@ th, td { padding-inline: 10px; }
   .site-foot .site-foot-note { padding-inline: 5vw; }
   .auth-page { min-height: 0; }
 }
+
+.or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .85rem; }
+.or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+button.google { padding-block: 11px; }
